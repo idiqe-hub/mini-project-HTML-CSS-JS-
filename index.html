@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>katikan lampu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="relative w-full h-screen overflow-hidden bg-gray-900">
+      <!-- Wrapper semua ruangan -->
+      <div
+        id="slider"
+        class="flex w-full h-full transition-transform duration-500"
+      >
+        <!-- Page 1: Ruang Keluarga (3 lampu) -->
+        <div
+          class="min-w-full flex flex-col items-center justify-center text-white gap-4"
+        >
+          <h1 class="text-3xl font-bold">Ruang Keluarga</h1>
+          <div class="flex gap-6">
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu1" class="w-20" />
+              <input type="checkbox" id="default-toggle1" onchange="saklar()" />
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu2" class="w-20" />
+              <input type="checkbox" id="default-toggle2" onchange="saklar()" />
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu3" class="w-20" />
+              <input type="checkbox" id="default-toggle3" onchange="saklar()" />
+            </div>
+          </div>
+          <!-- Tombol kontrol ruangan -->
+          <div class="flex gap-4">
+            <button
+              onclick="saklarGrup([1,2,3], true)"
+              class="px-4 py-2 bg-green-600 text-white rounded"
+            >
+              Nyalakan Semua
+            </button>
+            <button
+              onclick="saklarGrup([1,2,3], false)"
+              class="px-4 py-2 bg-red-600 text-white rounded"
+            >
+              Matikan Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 2: Ruang Makan (1 lampu) -->
+        <div
+          class="min-w-full flex flex-col items-center justify-center text-white gap-4"
+        >
+          <h1 class="text-3xl font-bold">Ruang Makan</h1>
+          <div class="flex">
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu4" class="w-20" />
+              <input type="checkbox" id="default-toggle4" onchange="saklar()" />
+            </div>
+          </div>
+          <!-- Tombol kontrol ruangan -->
+          <div class="flex gap-4">
+            <button
+              onclick="saklarGrup([4], true)"
+              class="px-4 py-2 bg-green-600 text-white rounded"
+            >
+              Nyalakan Semua
+            </button>
+            <button
+              onclick="saklarGrup([4], false)"
+              class="px-4 py-2 bg-red-600 text-white rounded"
+            >
+              Matikan Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 3: Ruang Tidur (2 lampu) -->
+        <div
+          class="min-w-full flex flex-col items-center justify-center text-white gap-4"
+        >
+          <h1 class="text-3xl font-bold">Ruang Tidur</h1>
+          <div class="flex gap-6">
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu5" class="w-20" />
+              <input type="checkbox" id="default-toggle5" onchange="saklar()" />
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu6" class="w-20" />
+              <input type="checkbox" id="default-toggle6" onchange="saklar()" />
+            </div>
+          </div>
+          <!-- Tombol kontrol ruangan -->
+          <div class="flex gap-4">
+            <button
+              onclick="saklarGrup([5,6], true)"
+              class="px-4 py-2 bg-green-600 text-white rounded"
+            >
+              Nyalakan Semua
+            </button>
+            <button
+              onclick="saklarGrup([5,6], false)"
+              class="px-4 py-2 bg-red-600 text-white rounded"
+            >
+              Matikan Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 4: Ruang Tamu (4 lampu) -->
+        <div
+          class="min-w-full flex flex-col items-center justify-center text-white gap-4"
+        >
+          <h1 class="text-3xl font-bold">Ruang Tamu</h1>
+          <div class="flex gap-6 flex-wrap justify-center">
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu7" class="w-20" />
+              <input type="checkbox" id="default-toggle7" onchange="saklar()" />
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu8" class="w-20" />
+              <input type="checkbox" id="default-toggle8" onchange="saklar()" />
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu9" class="w-20" />
+              <input type="checkbox" id="default-toggle9" onchange="saklar()" />
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="assets/images/off.gif" id="lampu10" class="w-20" />
+              <input
+                type="checkbox"
+                id="default-toggle10"
+                onchange="saklar()"
+              />
+            </div>
+          </div>
+          <!-- Tombol kontrol ruangan -->
+          <div class="flex gap-4">
+            <button
+              onclick="saklarGrup([7,8,9,10], true)"
+              class="px-4 py-2 bg-green-600 text-white rounded"
+            >
+              Nyalakan Semua
+            </button>
+            <button
+              onclick="saklarGrup([7,8,9,10], false)"
+              class="px-4 py-2 bg-red-600 text-white rounded"
+            >
+              Matikan Semua
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol navigasi -->
+      <button
+        onclick="prevSlide()"
+        class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/30 text-white px-3 py-1 rounded"
+      >
+        ◀
+      </button>
+      <button
+        onclick="nextSlide()"
+        class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/30 text-white px-3 py-1 rounded"
+      >
+        ▶
+      </button>
+      <div
+        id="indicators"
+        class="absolute bottom-6 w-full flex justify-center gap-2"
+      >
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script src="saklar.js" type="application/javascript"></script>
+  </body>
+</html>
